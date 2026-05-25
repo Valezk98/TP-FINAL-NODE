@@ -1,4 +1,4 @@
-import iRepository from "./IRepository.mjs";
+import iRepository from "./iRepository.mjs";
 import country from "../model/model.mjs";
 
 class countriesRepository extends iRepository {
