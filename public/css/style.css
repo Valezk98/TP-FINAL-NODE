@@ -1,0 +1,232 @@
+
+body { 
+    font-family: 'Quicksand', sans-serif;
+    margin: 24px;
+    color: white;
+    padding: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    background: url('/image/dashBG.png');
+    background-size:cover ;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #000000;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('/image/dashBG.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+h1, h2, h3 { 
+    margin: 0 0 16px;
+    cursor: default;
+    text-shadow: 3px 4px 9px black;
+   }
+
+table { 
+    width: 100%; 
+    border-collapse: collapse;
+  }
+  
+th, td { 
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    text-shadow: 3px 4px 9px black;
+    font-weight: 600;
+    vertical-align: top; }
+
+  
+.separadorLista { 
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    margin: 2px 6px 2px 0;
+    font-size: 12px;
+    background-color: #33c6da;
+  }
+  
+.listaVacia { 
+    padding: 16px;
+    border: 1px dashed white;
+    border-radius: 8px; }
+  
+.agregarSuper{ 
+    display: flex;
+    justify-content: right;}
+
+    /* FORMULARIO */
+
+form {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 10px;
+  }
+  .seccionGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+  }
+label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+  }
+  input {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font: inherit;
+      outline: none;
+  }
+  .sombreado-txt {
+      text-shadow: 2px 2px 10px rgb(0, 0, 0);
+  }
+  .pista {
+      color: #e2e1e1;
+      font-size: 12px;
+  }
+  .btnGuardar {
+      padding:
+      10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #0b9444;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      width: 150px;
+  }
+  .btnBorrar {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #850d0d; color: white;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+  }
+  .btnGuardar:hover{
+      scale: 1.1;
+      transition: 400ms;
+      background-color: #00ff6a;
+  }
+  .btnBorrar:hover{
+      scale: 1.1;
+      transition: 400ms;
+      background-color: #ff0000;
+  }
+  .botones {
+      display: flex;
+      gap: 10px
+  }
+  .SuperEditado {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid #c7f9cc;
+      background: #f0fff4;
+      border-radius: 10px;
+  }
+
+  .infoText {
+    margin-top: 16px;
+    letter-spacing: 1.5px;
+    text-align: justify;
+    text-shadow: 3px 4px 9px black;
+    font-weight: 600;
+  }
+
+  .infoImgCont {
+    display: flex;
+    justify-content: center;
+    margin-top:30px;
+  }
+
+  .footerBox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .errorContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ERROR400Causas li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-shadow: 3px 4px 9px black;
+    font-weight: 600;
+  }
+
+  .TOTAL {
+    font-size: 1.2em;
+    color: #00ff6a;
+  }
+
+  .errMsg {
+      color: #ff6b6b;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  }
+
+  .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+  }
+
+  .page-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background 0.2s;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .page-link:hover {
+      background: rgba(255, 255, 255, 0.25);
+  }
+
+  .page-link.active {
+      background: #00ff6a;
+      color: #000;
+      font-weight: 700;
+      border-color: #00ff6a;
+  }
+
+  @media (max-width: 720px)
+  { 
+      .row {
+          grid-template-columns: 1fr;
+      }
+  }

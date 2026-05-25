@@ -1,0 +1,90 @@
+
+<h1>Lista de países</h1>
+
+<form action="/syncCountries" method="POST" class="sync-form">
+    <button type="submit" class="btnGuardar">Sincronizar países en DB</button>
+</form>
+
+
+  <% if (!countries || countries.length === 0) { %>
+    <div class="listaVacia">No hay países cargados.</div>
+  <% } else { %> 
+    <table>
+      <thead>
+        <tr>
+
+          <th>Acciones</th>
+          <th>Nombre</th>
+          <th>Capital</th>
+          <th>Paises limitrofes</th>
+          <th>Zonas horarias</th>
+          <th>Población</th>
+          <th>Area</th>
+
+          
+        </tr>
+      </thead>
+      <tbody>
+
+        <% countries.forEach((country) => { %>
+          <tr>
+            <td>
+              
+              <a href="/updateCountry/<%= country._id %>"> 
+                <img src="/image/edit.png" width="30px"></a>
+                &nbsp;
+              <a href="/<%= country._id %>/deleted" onclick="return confirm('Seguro que deseas eliminar a <%= country.name %>? Esta acción no se puede deshacer')">
+                <img src="/image/eliminar.png" width="30px"></a></td>
+
+            <td><%= country.name ?? '-' %></td>
+            <td><%= country.capital ?? '-' %></td>
+            <td>
+              <% if (Array.isArray(country.borders) && country.borders.length) { %>
+                <% country.borders.forEach((border) => { %>
+                  <span class="separadorLista"><%= border %></span>
+                <% }) %>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+
+            <td>
+              <% if (Array.isArray(country.timezones) && country.timezones.length) { %>
+                <% country.timezones.forEach((timezone) => { %>
+                  <span class="separadorLista"><%= timezone %></span>
+                <% }) %>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+            <td><%= country.population ?? '-' %></td>
+            <td><%= country.area ?? '-' %></td>
+
+        </tr>
+      <% }) %>
+
+      </tbody>
+      <tfoot>
+        <td colspan="5" style="text-align: center;">TOTAL</td>
+        
+        <td class="TOTAL">
+          <%= countries.reduce((sum, c) => sum + (c.population || 0), 0) %>
+        </td>
+        <td class="TOTAL">
+          <%= countries.reduce((sum, c) => sum + (c.area || 0), 0) %>
+        </td>
+      </tfoot>
+    </table>
+
+    <div style="text-align:center;margin-top:16px;">
+      <% if (currentPage > 1) { %>
+        <a href="/dashboard?page=<%= currentPage - 1 %>">Anterior</a>
+      <% } %>
+      
+      Página <%= currentPage %> de <%= totalPages %>
+
+      <% if (currentPage < totalPages) { %>
+        <a href="/dashboard?page=<%= currentPage + 1 %>">Siguiente</a>
+      <% } %>
+    </div>
+  <% } %>

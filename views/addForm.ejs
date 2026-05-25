@@ -1,0 +1,55 @@
+<h1>Agrega un nuevo país</h1>
+
+<form method="POST" action="/addedCountry">
+    <div class="seccionGrid">
+        <label>
+            <span class="sombreado-txt">Nombre del país</span>
+            <input name="name" placeholder="Ej: Argentina" required value="<%= country?.name || '' %>">
+            <p class="errMsg"><%= errors?.name || '' %></p>
+        </label>
+        <label>
+            <span class="sombreado-txt">Capital</span>
+            <input name="capital" placeholder="Ej: Buenos Aires" required value="<%= country?.capital || '' %>">
+            <p class="errMsg"><%= errors?.capital || '' %></p>
+        </label>
+    </div>
+
+    <div class="seccionGrid">
+        <label>
+            <span class="sombreado-txt">Población</span>
+            <input name="population" type="number" min="0" placeholder="46000000" required value="<%= country?.population || '' %>">
+            <p class="errMsg"><%= errors?.population || '' %></p>
+        </label>
+        <label>
+            <span class="sombreado-txt">Creador</span>
+            <input name="creator" placeholder="Juan Perez" required value="<%= country?.creator || '' %>">
+            <p class="errMsg"><%= errors?.creator || '' %></p>
+        </label>
+    </div>
+
+    <div class="seccionGrid">
+        <label>
+            <span class="sombreado-txt">Area</span>
+            <input name="area" type="number" placeholder="2780400" required value="<%= country?.area || '' %>">
+            <p class="errMsg"><%= errors?.area || '' %></p>
+        </label>
+        <label>
+            <span class="sombreado-txt">Paises limitrofes</span>
+            <input name="borders" placeholder="BOL, BRA, CHI" required value="<%= country?.borders || '' %>">
+            <span class="pista"><span style="color:red">IMPORTANTE</span>. Separa con comas. Ej: URU, ARG, BOL</span>
+            <p class="errMsg"><%= errors?.borders || '' %></p>
+        </label>
+        <label>
+            <span class="sombreado-txt">Zonas horarias</span>
+            <input name="timezones" placeholder="UTC-5 o UTC-5, UTC-3" required value="<%= country?.timezones || '' %>">
+            <span class="pista"><span style="color:red">IMPORTANTE</span>. Separa con comas. Ej: UTC-3, UTC-5</span>
+            <p class="errMsg"><%= errors?.timezones || '' %></p>
+        </label>
+
+    </div>
+
+    <div class="botones">
+        <button type="submit" class="btnGuardar">Guardar</button>
+        <button type="reset" class="btnBorrar">Borrar</button>
+    </div>
+</form>
